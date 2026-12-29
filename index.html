@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hotel Name</title>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#">Hotel Name</a>
+  <button id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  <nav id="menu"><a href="#rooms">Rooms</a><a href="#enquire">Enquire</a></nav>
+</header>
+
+<section class="hero">
+  <h1>Stay a little longer</h1>
+  <a class="btn" href="#enquire">Check availability <span>→</span></a>
+</section>
+
+<!-- Counters: type real figures into data-value. Empty ones stay hidden. -->
+<section id="stats">
+  <p data-value=""><b>0</b> rooms</p>
+  <p data-value=""><b>0</b> years open</p>
+</section>
+
+<section id="rooms">
+  <h2>Rooms</h2>
+  <div class="cards">
+    <article class="card">
+      <div class="ph"><img src="images/room1.jpg" alt="Standard room" loading="lazy"></div>
+      <h3>Standard room</h3>
+      <button class="more" aria-expanded="false">Details <em></em></button>
+      <div class="drop"><div><p>Describe the bed, view and what is included.</p></div></div>
+    </article>
+    <article class="card">
+      <div class="ph"><img src="images/room2.jpg" alt="Suite" loading="lazy"></div>
+      <h3>Suite</h3>
+      <button class="more" aria-expanded="false">Details <em></em></button>
+      <div class="drop"><div><p>Describe the space, view and extras.</p></div></div>
+    </article>
+  </div>
+</section>
+
+<section id="enquire">
+  <h2>Reservation enquiry</h2>
+  <form name="enquiry" method="POST" data-netlify="true" novalidate>
+    <input type="hidden" name="form-name" value="enquiry">
+    <label>Full name<input name="name" required autocomplete="name"><small></small></label>
+    <label>Email<input type="email" name="email" required autocomplete="email"><small></small></label>
+    <label>Arrival date<input type="date" name="arrival" required><small></small></label>
+    <label class="check"><input type="checkbox" name="breakfast"> Include breakfast</label>
+    <button class="btn" type="submit">Send enquiry <span>→</span></button>
+  </form>
+  <div id="done" hidden tabindex="-1">
+    <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-17"/></svg>
+    <h3>Enquiry sent</h3>
+    <p>The hotel will reply by email to confirm.</p>
+  </div>
+</section>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
