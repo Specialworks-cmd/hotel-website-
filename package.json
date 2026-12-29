@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && (cp logo.png dist/ || true)",
+        "build": "vite build && cp IMG_4318.png dist/logo.png",
     "preview": "vite preview"
   },
   "dependencies": {
