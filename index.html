@@ -1,15 +1,91 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PRIMENEST SUITES SERVICES | Uyo, Akwa Ibom</title>
-  <meta name="description" content="PRIMENEST SUITES SERVICES, Uyo, Akwa Ibom State. Make an accommodation enquiry by phone, email or WhatsApp.">
-  <link rel="icon" href="logo.png">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRIMENEST SUITES SERVICES | Uyo</title>
+<meta name="description" content="A well-furnished three-bedroom apartment in Uyo, Akwa Ibom State.">
+<link rel="icon" href="IMG_4318.png">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
+<div id="progress"></div>
+<header>
+<a href="#home"><img class="logo" src="IMG_4318.png" alt="PRIMENEST SUITES SERVICES"></a>
+<button id="menu" aria-label="Menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+<nav><a href="#home">Home</a><a href="#about">About</a><a href="#apartment">Apartment</a><a href="#amenities">Amenities</a><a href="#gallery">Gallery</a><a href="#enquire">Enquire</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+<div class="hero" id="home">
+<div class="bg"></div>
+<img class="big" src="IMG_4318.png" alt="">
+<p><i class="fa-solid fa-location-dot"></i> Uyo, Akwa Ibom State, Nigeria</p>
+<h1 class="shimmer"><span class="word">YOUR COMFORT.</span> <span class="word" style="animation-delay:.3s">OUR PRIORITY.</span></h1>
+<p class="word" style="animation-delay:.6s">Discover a thoughtfully furnished three-bedroom apartment designed around your comfort and needs.</p>
+<div class="row"><a class="btn" href="#apartment">Explore the Apartment <i class="fa-solid fa-arrow-right"></i></a><a class="btn blue" href="#enquire">Make an Enquiry</a></div>
+<p>Scroll ↓</p>
+</div>
+
+<section id="about" class="reveal">
+<h2>About Primenest</h2>
+<p>Primenest Suites Services is a three-bedroom apartment, well furnished to meet your comfort and needs.</p>
+<div class="stats"><div><b data-count="3">3</b>Bedrooms</div><div><b data-count="13">13</b>Amenities</div><div><b data-count="24">24</b>Hours of electricity daily</div></div>
+</section>
+<section class="expand"></section>
+<section id="apartment"><h2>The Apartment</h2><p>One furnished three-bedroom apartment.</p><br><div class="grid" id="rooms"></div></section>
+<section id="amenities"><h2>Amenities</h2><div class="grid" id="amenityList"></div></section>
+<section id="gallery"><h2>Gallery</h2><div class="gallery"></div></section>
+
+<section id="enquire">
+<h2>Reservation Enquiry</h2>
+<p>This is an enquiry, not a confirmed reservation.</p>
+<form novalidate>
+<progress max="1" value="0" aria-label="Form progress"></progress>
+<div class="field"><label for="n">Full name *</label><input id="n" data-label="Name" required autocomplete="name"><small class="err"></small></div>
+<div class="field"><label for="p">Phone number *</label><input id="p" type="tel" data-label="Phone" required><small class="err"></small></div>
+<div class="field"><label for="e">Email address *</label><input id="e" type="email" data-label="Email" required><small class="err"></small></div>
+<div class="field"><label for="checkin">Check-in date *</label><input id="checkin" name="checkin" type="date" data-label="Check-in" required><small class="err"></small></div>
+<div class="field"><label for="checkout">Check-out date *</label><input id="checkout" name="checkout" type="date" data-label="Check-out" required><small class="err"></small></div>
+<div class="field"><label for="g">Number of guests *</label><input id="g" type="number" min="1" data-label="Guests" required><small class="err"></small></div>
+<div class="field"><label for="m">Additional message</label><textarea id="m" rows="3" data-label="Message"></textarea><small class="err"></small></div>
+<div class="field"><label class="check"><input type="checkbox" name="consent" required> Put these details in a WhatsApp message to the property</label><small class="err"></small></div>
+<button class="btn" id="submit">Prepare enquiry</button>
+<div id="done" hidden role="status"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15 27l8 8 15-17"/></svg><p>Ready. It is sent only when you press send in WhatsApp.</p><a class="btn blue" id="send" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+</form>
+</section>
+
+<section id="contact">
+<h2>Location and Contact</h2>
+<p><a href="https://www.google.com/maps/search/?api=1&query=Plot+1+Ediene+Ikot+Obio+Imo+Opposite+Police+Station+Uyo">Plot 1, Ediene Ikot Obio Imo, Opposite Police Station, Uyo, Akwa Ibom State, Nigeria.</a></p>
+<p><a href="tel:+2349034150588">+234 903 415 0588</a> <button class="btn blue" data-copy="+2349034150588">Copy number</button></p>
+<p><a href="mailto:Pauleyo007@gmail.com">Pauleyo007@gmail.com</a> <button class="btn blue" data-copy="Pauleyo007@gmail.com">Copy email</button></p>
+<p><a href="mailto:donzimex@gmail.com">donzimex@gmail.com</a> <button class="btn blue" data-copy="donzimex@gmail.com">Copy email</button></p>
+<p><a class="btn hello">WhatsApp us</a></p>
+<iframe title="Map" loading="lazy" src="https://www.google.com/maps?q=Ediene+Ikot+Obio+Imo+Police+Station+Uyo&output=embed"></iframe>
+<p>Quick contact:</p>
+<div class="goo"><a href="tel:+2349034150588" aria-label="Call"><i class="fa-solid fa-phone"></i></a><a href="mailto:Pauleyo007@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a><button id="plus" aria-label="More contact options">+</button></div>
+</section>
+
+<section id="connect">
+<h2>CONNECT WITH PRIMENEST</h2>
+<div class="grid">
+<div class="qr reveal"><h3>WhatsApp</h3><div class="code" id="qrWa"></div></div>
+<div class="qr reveal"><h3>Save contact</h3><div class="code" id="qrContact"></div></div>
+<div class="qr reveal"><h3>Share website</h3><div class="code" id="qrSite"></div></div>
+</div><br>
+<div class="row"><button class="btn" id="share">Share website</button><button class="btn blue" data-copy="">Copy website link</button></div>
+</section>
+</main>
+<footer><img class="logo" src="IMG_4318.png" alt="PRIMENEST SUITES SERVICES"><p>PRIMENEST SUITES SERVICES</p><p>Uyo, Akwa Ibom State</p></footer>
+
+<div id="box" hidden role="dialog" aria-modal="true"><div class="slot" style="width:min(90vw,700px)"></div><p id="caption"></p><div class="row"><button id="prev" aria-label="Previous">‹</button><button id="like" aria-label="Favourite">♥</button><button id="next" aria-label="Next">›</button><button id="close" aria-label="Close">×</button></div></div>
+<button class="float" id="top" aria-label="Back to top" hidden>↑</button>
+<a class="float hello" aria-label="Chat on WhatsApp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a>
+<div id="toast" role="status"></div>
+<svg width="0" height="0" style="position:absolute"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="7"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 18 -7"/></filter></svg>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/script.js"></script>
 </body>
 </html>
