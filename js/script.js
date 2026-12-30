@@ -3,7 +3,8 @@ const PHONE='+2349034150588', WA='https://wa.me/2349034150588';
 const EMAILS=['Pauleyo007@gmail.com','donzimex@gmail.com'];
 const ADDRESS='Plot 1, Ediene Ikot Obio Imo, Opposite Police Station, Uyo, Akwa Ibom State, Nigeria.';
 const HELLO=WA+'?text='+encodeURIComponent('Hello, I would like to make an enquiry about Primenest Suites Services.');
-const ROOMS=[['Lounge','lounge'],['Bedroom one','bedroom1'],['Bedroom two','bedroom2'],['Bedroom three','bedroom3'],['Dining room','dining'],['Kitchen','kitchen'],['Jacuzzi','jacuzzi'],['Bathroom','bathroom']];
+const PICS={lounge:4332,bed1:4329,bed2:4327,bed3:4326,dining:4333,kitchen:4321,jacuzzi:4324,bathroom:4322,outside:4330,kitchen2:4331,fridge:4320,tv:4328,wifi:4325};
+const ROOMS=[['Lounge','lounge'],['Bedroom one','bed1'],['Bedroom two','bed2'],['Dining room','dining'],['Kitchen','kitchen'],['Jacuzzi','jacuzzi'],['Bathroom','bathroom'],['Outside','outside'],['Bedroom detail','bed3'],['Kitchen sink area','kitchen2'],['Fridge and microwave','fridge'],['Smart TV','tv'],['Wi-Fi','wifi']];
 const AMENITIES=[
 ['couch','Spacious lounge','A roomy lounge to relax in.'],
 ['wifi','Fast and reliable Wi-Fi','Stay connected during your stay.'],
@@ -22,13 +23,14 @@ const AMENITIES=[
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function photo(file,alt){
+function photo(key,alt){
   const box=document.createElement('div'); box.className='ph';
   const img=new Image(); img.alt=alt; img.loading='lazy';
   img.onload=()=>box.classList.add('ok');
-  img.onerror=()=>{box.className='ph no';box.textContent='Photo: '+file+'.jpg'};
-  img.src='assets/images/'+file+'.jpg'; box.append(img); return box;
+  img.onerror=()=>{box.className='ph no';box.textContent='Photo: IMG_'+PICS[key]+'.jpeg'};
+  img.src='assets/images/IMG_'+PICS[key]+'.jpeg'; box.append(img); return box;
 }
+$('.hero .bg').style.backgroundImage='url(assets/images/IMG_'+PICS.outside+'.jpeg)';
 $('.expand').append(photo('lounge','Primenest lounge'));
 ROOMS.forEach(([name,file],i)=>{
   const c=document.createElement('article'); c.className='card reveal';
