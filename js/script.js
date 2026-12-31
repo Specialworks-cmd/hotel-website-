@@ -250,3 +250,40 @@ note.innerHTML='Daily rate: <b>₦100,000 per night</b>';
 note.style.cssText='font-size:1.25rem;text-align:center';
 $('#enquire form').before(note);
 })();
+// SAVED REVIEWS
+(()=>{
+const api='https://kkupepjplzbqqdxjwrsz.supabase.co/rest/v1/reviews';
+const SB_KEY='sb_publishable_az3iSzOF0pxqUyfujqcjbQ_5som5nod';
+const rf=$('#reviewForm'), msg=$('#reviewNote');
+rf.querySelector('button').textContent='Submit review';
+const trap=document.createElement('input');
+trap.name='website';trap.tabIndex=-1;trap.autocomplete='off';
+trap.style.cssText='position:absolute;left:-9999px';rf.append(trap);
+
+rf.onsubmit=async e=>{
+  e.preventDefault();
+  if(trap.value)return;
+  const f=new FormData(rf), btn=rf.querySelector('button');
+  btn.disabled=true;msg.textContent='Sending…';
+  try{
+    const r=await fetch(api,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},
+      body:JSON.stringify({name:f.get('guest').trim(),stars:+f.get('stars'),body:f.get('text').trim(),email:f.get('email')||null})});
+    if(r.status===409){msg.textContent='You have already sent this review.';return}
+    if(!r.ok)throw new Error(r.status);
+    rf.reset();msg.textContent='Thank you! Your review will appear after approval.';toast('Review received');
+  }catch{msg.textContent='Your review was not saved. Please try again.'}
+  finally{btn.disabled=false}
+};
+
+fetch(api+'?select=name,stars,body,created_at&status=eq.approved&order=created_at.desc',{headers:{apikey:SB_KEY}})
+.then(r=>{if(!r.ok)throw 0;return r.json()}).then(list=>{
+  if(!list.length)return;
+  const n=list.length, avg=(list.reduce((s,r)=>s+r.stars,0)/n).toFixed(1);
+  $('#summary').innerHTML='<p><b>'+avg+' out of 5</b> from '+n+' review(s)</p>'+[5,4,3,2,1].map(i=>'<div>'+i+'★ <progress max="'+n+'" value="'+list.filter(r=>r.stars===i).length+'"></progress></div>').join('');
+  $('#reviewList').replaceChildren(...list.map(r=>{
+    const c=document.createElement('article');c.className='review';
+    [['div','stars','★'.repeat(r.stars)],['p','',r.body],['b','',r.name],['small','',' '+new Date(r.created_at).toLocaleDateString()]].forEach(([t,k,v])=>{const x=document.createElement(t);x.className=k;x.textContent=v;c.append(x)});
+    return c;
+  }));
+}).catch(()=>{});
+})();
