@@ -177,3 +177,59 @@ const b=document.createElement('button'); b.setAttribute('aria-label','Open Bedr
 b.append(photo('bed4','Bedroom three')); b.onclick=()=>openBox(i);
 $('.gallery').children[2].after(b);
 })();
+// PREMIUM UPGRADE
+(()=>{
+// Add only real reviews you have approved, e.g. {name:'Guest name',stars:5,text:'Their words',date:'2027-01-15'},
+const REVIEWS=[];
+const n=REVIEWS.length, avg=n?(REVIEWS.reduce((s,r)=>s+r.stars,0)/n).toFixed(1):0;
+const sec=document.createElement('section'); sec.id='reviews';
+sec.innerHTML=`<h2>Guest Experiences</h2><div id="summary"></div><div class="grid" id="reviewList"></div>
+<button class="btn" id="leave" aria-expanded="false">Leave a Review</button>
+<form id="reviewForm" hidden>
+<label>Your name *<input name="guest" required></label>
+<fieldset class="rate" aria-label="Star rating">${[5,4,3,2,1].map(i=>`<input type="radio" name="stars" id="s${i}" value="${i}" required><label for="s${i}" title="${i} stars">★</label>`).join('')}</fieldset>
+<label>Your review *<textarea name="text" rows="4" required></textarea></label>
+<label>Email (optional, never shown)<input name="email" type="email"></label>
+<button class="btn blue">Prepare review</button>
+<p id="reviewNote" role="status"></p><a class="btn" id="reviewSend" target="_blank" rel="noopener" hidden>Send on WhatsApp</a>
+</form>`;
+$('#enquire').before(sec);
+$('#summary').innerHTML=n?`<p><b>${avg} out of 5</b> from ${n} review(s)</p>`+[5,4,3,2,1].map(i=>`<div>${i}★ <progress max="${n}" value="${REVIEWS.filter(r=>r.stars===i).length}"></progress></div>`).join(''):'<p>No reviews yet. Stayed with us? Be the first to share your experience.</p>';
+REVIEWS.forEach(r=>{const c=document.createElement('article');c.className='review';
+  c.innerHTML='<div class="stars"></div><p></p><b></b> <small></small>';
+  c.children[0].textContent='★'.repeat(r.stars);c.children[1].textContent=r.text;c.children[2].textContent=r.name;c.children[3].textContent=r.date;
+  $('#reviewList').append(c)});
+const rf=$('#reviewForm');
+$('#leave').onclick=()=>{rf.hidden=!rf.hidden;$('#leave').setAttribute('aria-expanded',!rf.hidden)};
+rf.oninput=()=>{$('#reviewSend').hidden=true;$('#reviewNote').textContent=''};
+rf.onsubmit=e=>{e.preventDefault();const f=new FormData(rf);
+  const msg=`Guest review\nName: ${f.get('guest')}\nRating: ${f.get('stars')}/5\nReview: ${f.get('text')}`+(f.get('email')?`\nEmail: ${f.get('email')}`:'');
+  $('#reviewSend').href=WA+'?text='+encodeURIComponent(msg);$('#reviewSend').hidden=false;
+  $('#reviewNote').textContent='Ready. Press send in WhatsApp. It appears here only after the property approves it.'};
+
+// QR descriptions and copy buttons
+[['#qrWa','Scan to chat on WhatsApp.',WA],['#qrContact','Scan to save our contact details.'],['#qrSite','Scan to open this website.',location.href.split('#')[0]]].forEach(([id,text,link])=>{
+  const box=$(id).parentElement,p=document.createElement('p');p.textContent=text;box.append(p);
+  if(link){const b=document.createElement('button');b.className='btn';b.textContent='Copy link';b.onclick=()=>copy(link,b);box.append(b)}
+});
+// Save contact without scanning
+const vcf=['BEGIN:VCARD','VERSION:3.0','N:;PRIMENEST SUITES SERVICES;;;','FN:PRIMENEST SUITES SERVICES','TEL:'+PHONE,...EMAILS.map(m=>'EMAIL:'+m),'ADR:;;'+ADDRESS.replace(/,/g,'\\,')+';;;;','END:VCARD'].join('\r\n');
+const save=document.createElement('a');save.className='btn blue';save.textContent='Save our contact';
+save.href='data:text/vcard;charset=utf-8,'+encodeURIComponent(vcf);save.download='primenest.vcf';
+$('#qrContact').parentElement.append(save);
+// THIRD ROOM: change these words when the client sends the details
+const THIRD={name:'Bedroom three',text:'Details coming soon.'};
+const cards=[...$('#rooms').children];
+let third=cards.find(c=>c.querySelector('h3').textContent===THIRD.name);
+if(!third){
+  third=document.createElement('article'); third.className='card';
+  third.innerHTML='<div class="ph no">Photo coming soon</div><h3></h3><p></p>';
+  third.querySelector('h3').textContent=THIRD.name; third.querySelector('p').textContent=THIRD.text;
+  cards[2].after(third);
+}
+[cards[1],cards[2],third].forEach(c=>{
+  const b=document.createElement('button'); b.className='btn'; b.textContent='Enquire about this room';
+  b.onclick=()=>{$('#m').value='I am interested in '+c.querySelector('h3').textContent+'.';$('#done').hidden=true;$('#enquire').scrollIntoView()};
+  c.append(b);
+});
+})();
