@@ -165,3 +165,15 @@ qr('#qrContact',['BEGIN:VCARD','VERSION:3.0','FN:PRIMENEST SUITES SERVICES','ORG
 if(location.hostname.endsWith('github.io'))$('#qrSite').textContent='This code appears after the site is published on its final address.';
 else qr('#qrSite',location.origin+location.pathname,'primenest-website');
 $$('.hello').forEach(a=>a.href=HELLO);
+// THIRD ROOM PHOTO
+(()=>{
+PICS.bed4=4350;
+const i=ROOMS.push(['Bedroom three','bed4'])-1;
+let card=[...$('#rooms').children].find(c=>c.querySelector('h3').textContent==='Bedroom three');
+if(!card){card=document.createElement('article');card.className='card';card.innerHTML='<h3>Bedroom three</h3>';$('#rooms').children[2].after(card)}
+card.querySelector('.ph')?.remove(); card.querySelector('p')?.remove();
+card.prepend(photo('bed4','Bedroom three'));
+const b=document.createElement('button'); b.setAttribute('aria-label','Open Bedroom three');
+b.append(photo('bed4','Bedroom three')); b.onclick=()=>openBox(i);
+$('.gallery').children[2].after(b);
+})();
