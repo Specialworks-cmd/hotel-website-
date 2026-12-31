@@ -239,3 +239,14 @@ const file='assets/images/9afc2fa2-b4bd-47c0-83e6-1e378a98fff4.jpeg', old=photo;
 photo=(key,alt)=>{const box=old(key,alt);if(key==='bed4')box.querySelector('img').src=file;return box};
 $$('img[alt="Bedroom three"]').forEach(i=>i.src=file);
 })();
+// DAILY PRICE
+(()=>{
+const badge=document.createElement('p');
+badge.innerHTML='<b style="font-size:1.6rem">₦100,000</b> per night';
+badge.style.cssText='border:2px solid #c9ae7c;border-radius:40px;padding:8px 24px;background:#0007;color:#fff';
+$('.hero .row').before(badge);
+const note=document.createElement('p');
+note.innerHTML='Daily rate: <b>₦100,000 per night</b>';
+note.style.cssText='font-size:1.25rem;text-align:center';
+$('#enquire form').before(note);
+})();
