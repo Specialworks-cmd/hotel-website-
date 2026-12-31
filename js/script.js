@@ -233,3 +233,9 @@ if(!third){
   c.append(b);
 });
 })();
+// FIX THIRD PHOTO NAME
+(()=>{
+const file='assets/images/9afc2fa2-b4bd-47c0-83e6-1e378a98fff4.jpeg', old=photo;
+photo=(key,alt)=>{const box=old(key,alt);if(key==='bed4')box.querySelector('img').src=file;return box};
+$$('img[alt="Bedroom three"]').forEach(i=>i.src=file);
+})();
