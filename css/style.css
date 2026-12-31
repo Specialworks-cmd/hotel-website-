@@ -148,3 +148,48 @@ html{scroll-padding-top:110px}
 .hero .big{display:block;width:min(52vw,230px);border:4px solid var(--gold);border-radius:50%;background:#fff;box-shadow:0 0 0 8px #fff3,0 20px 50px #000a}
 .hero{padding-top:130px;gap:16px}
 footer .logo{width:170px;height:170px;border:4px solid var(--gold)}
+/* CINEMATIC RESTYLE */
+:root{--navy:#17181d;--blue:#2c2d35;--light:#f7f1e6;--silver:#e9dfcc;--gold:#c9ae7c}
+header{background:#17181df2;color:#fff;border-bottom:1px solid var(--gold)}
+header .logo{background:#fff;border-radius:50%}
+#menu{color:var(--gold)}
+@media(max-width:700px){nav{background:#17181d}}
+.hero{align-items:center;text-align:center}
+.hero .row{justify-content:center}
+.hero .big{display:none}
+.hero h1{font-size:clamp(3.2rem,14vw,7rem);font-style:italic}
+.hero:after{background:linear-gradient(#0006,#0002 40%,#17181df5)}
+.btn{border-radius:40px;letter-spacing:.04em}
+.btn.blue{background:var(--gold);color:#17181d}
+h2{text-align:center;font-style:italic}
+h2:after{margin:14px auto 0}
+#amenities,#reviews,#connect{background:#17181d;color:#fff;box-shadow:0 0 0 100vmax #17181d;clip-path:inset(0 -100vmax)}
+.amenity{background:#23242b;border:1px solid #c9ae7c55;border-radius:16px;color:#fff}
+.amenity>i,.amenity span{color:var(--gold)}
+.card{padding:0;background:#17181d;border-radius:20px;overflow:hidden}
+.card:before{display:none}
+.card .ph{aspect-ratio:4/5}
+.card h3{color:#fff;text-align:center;font-size:1.6rem;font-style:italic}
+.card .btn{display:block;margin:0 auto 18px}
+.card.reveal .ph{clip-path:inset(30% 20% round 20px);transition:clip-path 1.2s}
+.card.reveal.in .ph{clip-path:inset(0)}
+.gallery .ph{border-radius:14px}
+form,.review{border-radius:18px;color:#17181d;box-shadow:0 20px 50px #0003}
+.qr{color:#17181d;border-radius:18px}
+.expand .ph img{animation:zoom 14s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){.card.reveal .ph{clip-path:none}}
+@keyframes zoom{to{scale:1.12}}
+.hero h1.shimmer{background:none;color:#fff;animation:none}
+.hero h1 .word+.word{color:var(--gold)}
+.field>button{bottom:auto;top:30px}
+/* ONE FONT + BIGGER LOGO */
+body,h1,h2,h3,p,a,label,small,input,textarea,button,.btn,summary{font-family:Manrope,system-ui,sans-serif}
+h1,h2,h3,.card h3,.hero h1{font-style:normal;font-weight:700;letter-spacing:-.01em}
+.hero h1{font-size:clamp(2.2rem,9.5vw,5rem);max-width:14ch}
+h2{font-size:clamp(1.8rem,6.5vw,2.8rem)}
+.card h3{font-size:1.25rem}
+header .logo{width:88px;height:88px;border:3px solid var(--gold);padding:2px;background:#fff;border-radius:50%;box-shadow:0 0 22px #c9ae7c88}
+html{scroll-padding-top:110px}
+.hero .big{display:block;width:min(52vw,230px);border:4px solid var(--gold);border-radius:50%;background:#fff;box-shadow:0 0 0 8px #fff3,0 20px 50px #000a}
+.hero{padding-top:130px;gap:16px}
+footer .logo{width:170px;height:170px;border:4px solid var(--gold)}
