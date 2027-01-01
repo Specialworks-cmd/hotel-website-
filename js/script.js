@@ -287,3 +287,8 @@ fetch(api+'?select=name,stars,body,created_at&status=eq.approved&order=created_a
   }));
 }).catch(()=>{});
 })();
+// INSTANT REVIEWS
+new MutationObserver(()=>{
+  const m=$('#reviewNote');
+  if(m.textContent.includes('after approval')){m.textContent='Thank you! Your review is now live.';setTimeout(()=>location.reload(),2000)}
+}).observe($('#reviewNote'),{childList:true});
